@@ -4,20 +4,17 @@
 
 A [Flarum](https://flarum.org) extension. Adds an Install button to the header, and lets you set the name and theme color of the forum's app.
 
-Flarum 2.1 can already open the forum as an app. The app icon, splash screen and "Open as an app from the home screen" are in **Appearance**, and the short name is in **Basics**.
-
 ## Features
 
-- An Install button in the header, when the browser offers to install the forum. Chrome and Edge do once the forum has an app icon and opens as an app.
-- If someone dismisses the install prompt, the button is hidden until they open a new tab.
-- An app name to use instead of the forum title.
-- A theme color to use instead of the primary color, for the browser's toolbar and the phone's status bar.
+- An Install button in the header, shown when the browser offers to install the forum. Chrome and Edge offer it once the forum has an app icon and "Open as an app from the home screen" is on, both in **Appearance**.
+- If someone dismisses the install prompt, the button stays hidden until they open a new tab.
+- An app name and theme color to use instead of the forum title and primary color.
 
-Safari has no install prompt. On iPhones and iPads, people add the forum with Share > Add to Home Screen.
+Safari has no install prompt. On iPhone and iPad, people use Share > Add to Home Screen.
 
 ## Installation
 
-Requires Flarum 2.1 and PHP 8.2 or later.
+Requires Flarum 2.1.
 
 ```sh
 composer require datlechin/flarum-pwa:"*"

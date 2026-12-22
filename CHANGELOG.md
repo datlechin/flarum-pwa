@@ -11,16 +11,15 @@ Requires Flarum 2.1, which has its own web app manifest and service worker. The 
 ### Changed
 
 - **Breaking:** Requires Flarum 2.1.
-- **Breaking:** The manifest is Flarum's own, at `/manifest`. The extension only changes its name and theme color.
+- **Breaking:** The manifest is Flarum's own, at `/manifest`, instead of `/manifest.webmanifest`. The extension only changes its name and theme color.
+- **Breaking:** The display mode is replaced by "Open as an app from the home screen" in Appearance. It is turned on unless the display mode was "Browser tab".
 - The short name is moved to Flarum's Short Name setting in Basics, if that is empty.
 - The background color is moved to Flarum's Splash Screen Background setting in Appearance, if that is empty.
 
 ### Removed
 
 - **Breaking:** The icon URL settings. Upload an App Icon in Appearance instead.
-- **Breaking:** The display mode setting. Use "Open as an app from the home screen" in Appearance instead.
 - **Breaking:** The service worker and its cache settings. When the forum opens as an app, Flarum's own service worker shows an offline page instead.
-- The `/manifest.webmanifest` route.
 
 ### Fixed
 
