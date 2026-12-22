@@ -35,6 +35,10 @@ php flarum cache:clear
 | App Name | Forum title | Shown when someone installs the forum as an app. |
 | Theme Color | Primary color | Used for the browser's toolbar and the phone's status bar. |
 
+## Sponsors
+
+If this extension is useful to you, you can sponsor the work via [GitHub Sponsors](https://github.com/sponsors/datlechin) or [Buy Me a Coffee](https://buymeacoffee.com/ngoquocdat).
+
 ## Links
 
 - [Packagist](https://packagist.org/packages/datlechin/flarum-pwa)
