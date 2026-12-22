@@ -11,35 +11,21 @@
 
 namespace Datlechin\Pwa;
 
-use Datlechin\Pwa\Frontend\InjectPwaHeadTags;
-use Datlechin\Pwa\Http\Controller\ManifestController;
-use Datlechin\Pwa\Http\Controller\ServiceWorkerController;
 use Flarum\Extend;
 
 return [
     (new Extend\Frontend('forum'))
         ->js(__DIR__.'/js/dist/forum.js')
-        ->css(__DIR__.'/less/forum.less')
-        ->content(InjectPwaHeadTags::class),
+        ->content(AppOverrides::class),
 
     (new Extend\Frontend('admin'))
         ->js(__DIR__.'/js/dist/admin.js'),
 
     new Extend\Locales(__DIR__.'/locale'),
 
-    (new Extend\Routes('forum'))
-        ->get('/manifest.webmanifest', 'datlechin-pwa.manifest', ManifestController::class)
-        ->get('/sw.js', 'datlechin-pwa.sw', ServiceWorkerController::class),
+    (new Extend\Theme())
+        ->manifest(fn (array $manifest) => resolve(AppOverrides::class)->manifest($manifest)),
 
-    (new Extend\Settings())
-        ->default('datlechin-pwa.name', '')
-        ->default('datlechin-pwa.short_name', '')
-        ->default('datlechin-pwa.theme_color', '')
-        ->default('datlechin-pwa.background_color', '#ffffff')
-        ->default('datlechin-pwa.display', 'standalone')
-        ->default('datlechin-pwa.icon_192', '')
-        ->default('datlechin-pwa.icon_512', '')
-        ->default('datlechin-pwa.sw_enabled', true)
-        ->default('datlechin-pwa.sw_version', '1')
-        ->serializeToForum('datlechinPwaSwEnabled', 'datlechin-pwa.sw_enabled', 'boolval'),
+    (new Extend\Routes('forum'))
+        ->get('/sw.js', 'datlechin-pwa.sw', Http\RemoveOldServiceWorker::class),
 ];

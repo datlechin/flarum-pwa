@@ -1,12 +1,29 @@
 {
     "name": "datlechin/flarum-pwa",
-    "description": "Make your Flarum forum installable as a Progressive Web App.",
-    "keywords": ["flarum", "flarum-extension", "pwa", "manifest", "service-worker"],
+    "description": "Adds an Install button to the header, and lets you set the name and theme color of the forum's app.",
+    "keywords": [
+        "flarum",
+        "pwa",
+        "progressive web app",
+        "install",
+        "manifest"
+    ],
     "type": "flarum-extension",
     "license": "MIT",
+    "support": {
+        "issues": "https://github.com/datlechin/flarum-pwa/issues",
+        "source": "https://github.com/datlechin/flarum-pwa"
+    },
+    "homepage": "https://nqd.vn",
+    "funding": [
+        {
+            "type": "github",
+            "url": "https://github.com/sponsors/datlechin"
+        }
+    ],
     "require": {
         "php": "^8.2",
-        "flarum/core": "^2.0.0-beta"
+        "flarum/core": "^2.1"
     },
     "authors": [
         {
@@ -15,11 +32,6 @@
             "role": "Developer"
         }
     ],
-    "support": {
-        "issues": "https://github.com/datlechin/flarum-pwa/issues",
-        "source": "https://github.com/datlechin/flarum-pwa"
-    },
-    "homepage": "https://nqd.vn",
     "autoload": {
         "psr-4": {
             "Datlechin\\Pwa\\": "src/"
@@ -34,8 +46,56 @@
                 "color": "#fff",
                 "backgroundColor": "#3B82F6"
             }
+        },
+        "flarum-cli": {
+            "modules": {
+                "admin": true,
+                "forum": true,
+                "js": true,
+                "jsCommon": false,
+                "css": false,
+                "locale": true,
+                "gitConf": true,
+                "githubActions": true,
+                "prettier": true,
+                "typescript": true,
+                "bundlewatch": false,
+                "frontendTesting": false,
+                "backendTesting": true,
+                "phpstan": true,
+                "editorConfig": true,
+                "styleci": true
+            }
         }
     },
     "minimum-stability": "dev",
-    "prefer-stable": true
+    "prefer-stable": true,
+    "autoload-dev": {
+        "psr-4": {
+            "Datlechin\\Pwa\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": [
+            "@test:integration"
+        ],
+        "test:integration": "phpunit -c tests/phpunit.integration.xml",
+        "test:setup": "@php tests/integration/setup.php",
+        "analyse:phpstan": [
+            "@php tests/phpstan-setup.php",
+            "phpstan analyse"
+        ],
+        "clear-cache:phpstan": "phpstan clear-result-cache"
+    },
+    "scripts-descriptions": {
+        "test": "Runs all tests.",
+        "test:integration": "Runs all integration tests.",
+        "test:setup": "Sets up a database for use with integration tests. Execute this only once.",
+        "analyse:phpstan": "Run static analysis"
+    },
+    "require-dev": {
+        "flarum/testing": "^2.0",
+        "flarum/phpstan": "^2.0",
+        "laravel/pint": "^1.18"
+    }
 }
