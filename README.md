@@ -1,50 +1,41 @@
 # PWA
 
-![License](https://img.shields.io/badge/license-MIT-blue.svg)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.md) [![Latest Stable Version](https://img.shields.io/packagist/v/datlechin/flarum-pwa.svg)](https://packagist.org/packages/datlechin/flarum-pwa) [![Total Downloads](https://img.shields.io/packagist/dt/datlechin/flarum-pwa.svg)](https://packagist.org/packages/datlechin/flarum-pwa) [![Sponsor](https://img.shields.io/github/sponsors/datlechin?logo=githubsponsors&label=Sponsor)](https://github.com/sponsors/datlechin)
 
-Make your Flarum forum installable as a Progressive Web App. Visitors get an "Install" button on supported browsers; once installed, the forum opens like a native app from the home screen, with a splash screen and offline-friendly cache.
+A [Flarum](https://flarum.org) extension. Adds an Install button to the header, and lets you set the name and theme color of the forum's app.
 
-## What it does
+## Features
 
-- Serves a Web App Manifest at `/manifest.webmanifest` with the forum's name, icons, theme color, and display mode.
-- Serves a service worker at `/sw.js` that does stale-while-revalidate for same-origin GETs and stays out of the way of the API.
-- Injects the manifest link, theme-color meta, and Apple-specific meta tags into the forum's HTML head.
-- Catches the browser's `beforeinstallprompt` event so the install button lives in the forum header instead of behind a hidden browser menu.
+- An Install button in the header, shown when the browser offers to install the forum. Chrome and Edge offer it once the forum has an app icon and "Open as an app from the home screen" is on, both in **Appearance**.
+- If someone dismisses the install prompt, the button stays hidden until they open a new tab.
+- An app name and theme color to use instead of the forum title and primary color.
+
+Safari has no install prompt. On iPhone and iPad, people use Share > Add to Home Screen.
 
 ## Installation
 
+Requires Flarum 2.1.
+
 ```sh
-composer require datlechin/flarum-pwa
+composer require datlechin/flarum-pwa:"*"
 ```
 
-Enable from Admin → Extensions, then run:
+## Updating
 
 ```sh
+composer update datlechin/flarum-pwa:"*"
+php flarum migrate
 php flarum cache:clear
 ```
 
-## Configuration
+## Settings
 
-Admin → Extensions → PWA.
-
-| Setting | What it does |
-|---|---|
-| `name` | Full app name on the install dialog. Defaults to the forum title. |
-| `short_name` | Label under the home screen icon. Keep it under 12 characters. |
-| `theme_color` | OS chrome tint (status bar / address bar) when the app is open. |
-| `background_color` | Splash screen color before the page renders. |
-| `display` | `standalone`, `fullscreen`, `minimal-ui`, or `browser`. |
-| `icon_192` / `icon_512` | URLs to PNG icons. 512x512 is required for the install dialog and splash screen. |
-| `sw_enabled` | Toggle the service worker registration on the forum side. |
-| `sw_version` | Bump this to force every browser to drop the old cache. |
-
-## Notes
-
-- Browsers only treat the page as installable over HTTPS (or `localhost` for development).
-- The "Install" button only appears once the browser fires `beforeinstallprompt`. Some browsers gate this on engagement signals (a few seconds on the page, multiple visits) so it won't necessarily show on the first load.
-- iOS doesn't fire `beforeinstallprompt`. Users still install via Safari → Share → Add to Home Screen; the manifest and apple-mobile-web-app meta tags ensure the result behaves like a real app.
-- The service worker caches same-origin GETs only; the API and cross-origin assets always go through the network.
+| Setting | Default | Description |
+| --- | --- | --- |
+| App Name | Forum title | Shown when someone installs the forum as an app. |
+| Theme Color | Primary color | Used for the browser's toolbar and the phone's status bar. |
 
 ## Links
 
+- [Packagist](https://packagist.org/packages/datlechin/flarum-pwa)
 - [GitHub](https://github.com/datlechin/flarum-pwa)
