@@ -14,7 +14,8 @@ use Flarum\Forum\Branding\SplashScreen;
 use Illuminate\Database\Schema\Builder;
 
 // Flarum 2.1 has its own settings for these, so values are moved there when
-// core's are empty. The others are replaced by core's app icon and service worker.
+// core's are empty. The others are replaced by core's app icon, "Open as an
+// app" and service worker.
 $moved = [
     'short_name' => [
         'key' => 'forum_short_name',
@@ -42,6 +43,12 @@ return [
             if ((string) $connection->table('settings')->where('key', $new['key'])->value('value') === '') {
                 $connection->table('settings')->updateOrInsert(['key' => $new['key']], ['value' => $value]);
             }
+        }
+
+        // The old default was standalone. Core keeps "Open as an app" off for
+        // forums upgrading from 2.0, which would open installed apps in a tab.
+        if ($connection->table('settings')->where('key', 'datlechin-pwa.display')->value('value') !== 'browser') {
+            $connection->table('settings')->updateOrInsert(['key' => 'open_as_app'], ['value' => '1']);
         }
 
         $connection->table('settings')

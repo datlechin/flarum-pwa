@@ -104,6 +104,36 @@ class MovesSettingsToCoreTest extends TestCase
     }
 
     #[Test]
+    public function the_forum_opens_as_an_app_as_it_did_by_default(): void
+    {
+        $this->store(['open_as_app' => '0']);
+
+        $this->migrate('up');
+
+        $this->assertSame('1', $this->value('open_as_app'));
+    }
+
+    #[Test]
+    public function every_display_mode_but_the_browser_opens_as_an_app(): void
+    {
+        $this->store(['open_as_app' => '0', 'datlechin-pwa.display' => 'fullscreen']);
+
+        $this->migrate('up');
+
+        $this->assertSame('1', $this->value('open_as_app'));
+    }
+
+    #[Test]
+    public function the_browser_display_mode_keeps_opening_in_the_browser(): void
+    {
+        $this->store(['open_as_app' => '0', 'datlechin-pwa.display' => 'browser']);
+
+        $this->migrate('up');
+
+        $this->assertSame('0', $this->value('open_as_app'));
+    }
+
+    #[Test]
     public function a_forum_without_the_old_settings_gains_nothing(): void
     {
         $before = $this->database()->table('settings')->count();
