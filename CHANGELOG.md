@@ -4,7 +4,7 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.0.0] - 2026-12-22
 
 Requires Flarum 2.1, which has its own web app manifest and service worker. The extension now builds on them.
 
@@ -28,3 +28,5 @@ Requires Flarum 2.1, which has its own web app manifest and service worker. The 
 - The theme color only changed the manifest, not the page's `theme-color` tag.
 - The installed app was locked to portrait.
 - On a forum in a subfolder, the manifest and service worker URLs pointed to the domain root.
+
+[1.0.0]: https://github.com/datlechin/flarum-pwa/releases/tag/v1.0.0
